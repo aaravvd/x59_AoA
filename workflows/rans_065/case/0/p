@@ -1,0 +1,21 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+
+dimensions [1 -1 -2 0 0 0 0];
+internalField uniform 10520;
+
+boundaryField
+{
+    inlet       { type fixedValue; value uniform 10520; }
+    outlet      { type zeroGradient; }
+    symmetry    { type symmetryPlane; }
+    farSide     { type inletOutlet; inletValue uniform 10520; value uniform 10520; }
+    bottom      { type inletOutlet; inletValue uniform 10520; value uniform 10520; }
+    top         { type inletOutlet; inletValue uniform 10520; value uniform 10520; }
+    c608        { type zeroGradient; }
+}

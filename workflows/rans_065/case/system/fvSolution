@@ -1,0 +1,21 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object fvSolution;
+}
+
+solvers
+{
+    rho { solver diagonal; }
+    rhoU { solver diagonal; }
+    rhoE { solver diagonal; }
+    "(U|e|h|nuTilda)"
+    {
+        solver smoothSolver;
+        smoother symGaussSeidel;
+        tolerance 1e-7;
+        relTol 0.05;
+    }
+}

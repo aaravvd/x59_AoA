@@ -1,0 +1,11 @@
+[
+  {"label": "nose", "x_m": 0.2, "z_start_m": 0.0},
+  {"label": "forebody_cockpit", "x_m": 5.0, "z_start_m": 0.35},
+  {"label": "canard", "x_m": 11.9, "z_start_m": 0.35},
+  {"label": "inlet", "x_m": 15.0, "z_start_m": 0.1},
+  {"label": "wing_leading_edge", "x_m": 17.0, "z_start_m": -0.15},
+  {"label": "wing_body", "x_m": 19.5, "z_start_m": -0.25},
+  {"label": "wing_trailing_edge", "x_m": 22.3, "z_start_m": -0.35},
+  {"label": "aft_fuselage", "x_m": 25.0, "z_start_m": -0.45},
+  {"label": "tail_nozzle", "x_m": 27.5, "z_start_m": -0.55}
+]

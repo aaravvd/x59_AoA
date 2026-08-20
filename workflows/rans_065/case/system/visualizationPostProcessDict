@@ -1,0 +1,42 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      visualizationPostProcessDict;
+}
+
+functions
+{
+    gradP
+    {
+        type            grad;
+        libs            ( fieldFunctionObjects );
+        field           p;
+        result          gradP;
+    }
+
+    gradRho
+    {
+        type            grad;
+        libs            ( fieldFunctionObjects );
+        field           rho;
+        result          gradRho;
+    }
+
+    gradPMag
+    {
+        type            mag;
+        libs            ( fieldFunctionObjects );
+        field           gradP;
+        result          gradPMag;
+    }
+
+    gradRhoMag
+    {
+        type            mag;
+        libs            ( fieldFunctionObjects );
+        field           gradRho;
+        result          gradRhoMag;
+    }
+}

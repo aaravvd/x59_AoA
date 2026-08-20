@@ -1,0 +1,12 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object mapFieldsDict;
+}
+
+// Preserve the new case boundary conditions. Only overlapping internal
+// volume fields are used as a coarse-to-fine startup preconditioner.
+patchMap ();
+cuttingPatches ();

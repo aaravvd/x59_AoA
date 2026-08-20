@@ -1,0 +1,66 @@
+# OS, editors, and Python
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Logs and transient process state
+*.log
+log.*
+*.pid
+*.lock
+screenlog.*
+
+# Generic generated analysis products
+**/outputs/*
+!**/outputs/.gitkeep
+**/results/
+**/figures/
+**/reports/
+**/example_output/
+
+# AoA generated cases
+workflows/aoa_sweep/runs/*
+!workflows/aoa_sweep/runs/.gitkeep
+
+# RANS runtime state and fields
+workflows/rans_065/run/*
+!workflows/rans_065/run/uniform_initial_fields/
+!workflows/rans_065/run/uniform_initial_fields/**
+workflows/rans_065/case/processor*/
+workflows/rans_065/case/postProcessing/
+workflows/rans_065/case/constant/polyMesh/
+workflows/rans_065/case/constant/extendedFeatureEdgeMesh/
+workflows/rans_065/case/0.[0-9]*/
+workflows/rans_065/case/[1-9]*/
+workflows/rans_065/case/*e-*/
+workflows/rans_065/case/case.foam
+workflows/rans_065/case/case.Foam
+
+# RANS generated geometry and mesh diagnostics; retain the approved source STL
+workflows/rans_065/case/constant/triSurface/*
+!workflows/rans_065/case/constant/triSurface/c608_source_metric.stl
+workflows/rans_065/mesh/logs/
+workflows/rans_065/mesh/*.csv
+workflows/rans_065/mesh/*.png
+workflows/rans_065/mesh/*.svg
+workflows/rans_065/mesh/*.stl
+workflows/rans_065/mesh/resource_gate.json
+workflows/rans_065/postprocessing/nasa_probe/layout/
+
+# OpenFOAM/ParaView generated formats outside approved template geometry
+*.eMesh
+*.foam
+*.Foam
+*.obj
+*.vtk
+*.vtp

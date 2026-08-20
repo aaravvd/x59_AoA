@@ -1,0 +1,36 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object fvSchemes;
+}
+
+ddtSchemes { default Euler; }
+
+gradSchemes
+{
+    default Gauss linear;
+    limited cellLimited Gauss linear 1;
+    grad(U) $limited;
+    grad(nuTilda) $limited;
+}
+
+divSchemes
+{
+    default none;
+    div(phi,nuTilda) bounded Gauss upwind;
+    div(tauMC) Gauss linear;
+}
+
+laplacianSchemes { default Gauss linear corrected; }
+interpolationSchemes
+{
+    default linear;
+    reconstruct(rho) vanLeer;
+    reconstruct(U) vanLeerV;
+    reconstruct(T) vanLeer;
+}
+snGradSchemes { default corrected; }
+fluxRequired { default no; }
+wallDist { method meshWave; }

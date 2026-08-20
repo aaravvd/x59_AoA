@@ -1,0 +1,126 @@
+FoamFile
+{
+    version 2.0;
+    format ascii;
+    class dictionary;
+    object snappyHexMeshDict;
+}
+
+castellatedMesh true;
+snap true;
+addLayers false;
+
+geometry
+{
+    c608.stl { type triSurfaceMesh; name c608; }
+    corridor_halo.stl { type triSurfaceMesh; name corridorHalo; }
+    corridor_shoulder.stl { type triSurfaceMesh; name corridorShoulder; }
+    corridor_core.stl { type triSurfaceMesh; name corridorCore; }
+    nearBody { type searchableBox; min (-2 -8 -4); max (33 0 5); }
+    nearWake { type searchableBox; min (20 -12 -7); max (58 0 7); }
+    aftStartupRepair
+    {
+        type searchableBox;
+        min (25.5 -1.0 -1.1);
+        max (28.8 0.0 0.4);
+    }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells 1200000;
+    maxGlobalCells 10000000;
+    minRefinementCells 20;
+    maxLoadUnbalance 0.10;
+    nCellsBetweenLevels 4;
+
+    features
+    (
+        { file "c608.eMesh"; level 3; }
+    );
+
+    refinementSurfaces
+    {
+        c608
+        {
+            level (3 4);
+            patchInfo { type wall; }
+        }
+    }
+
+    resolveFeatureAngle 25;
+
+    refinementRegions
+    {
+        corridorHalo { mode inside; levels ((1E15 2)); }
+        corridorShoulder { mode inside; levels ((1E15 3)); }
+        corridorCore { mode inside; levels ((1E15 4)); }
+        nearBody { mode inside; levels ((1E15 2)); }
+        nearWake { mode inside; levels ((1E15 1)); }
+    }
+
+    // Prevent the lower-aft cut-cell family that drove T below zero during
+    // direct van Leer startup. Only the first ~0.6 m of the aft/tail rays is
+    // capped; their long downstream propagation cores remain level 4.
+    limitRegions
+    {
+        aftStartupRepair { mode inside; levels ((1E15 2)); }
+    }
+
+    locationInMesh (90 -70 55);
+    allowFreeStandingZoneFaces true;
+}
+
+snapControls
+{
+    nSmoothPatch 5;
+    tolerance 2.0;
+    nSolveIter 80;
+    nRelaxIter 8;
+    nFeatureSnapIter 20;
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes true;
+    layers {};
+    expansionRatio 1.2;
+    finalLayerThickness 0.3;
+    minThickness 0.1;
+    nGrow 0;
+    featureAngle 60;
+    nRelaxIter 5;
+    nSmoothSurfaceNormals 1;
+    nSmoothNormals 3;
+    nSmoothThickness 10;
+    maxFaceThicknessRatio 0.5;
+    maxThicknessToMedialRatio 0.3;
+    minMedialAxisAngle 90;
+    nBufferCellsNoExtrude 0;
+    nLayerIter 50;
+}
+
+meshQualityControls
+{
+    maxNonOrtho 70;
+    maxBoundarySkewness 20;
+    maxInternalSkewness 4;
+    maxConcave 80;
+    minVol 1e-13;
+    minTetQuality 1e-15;
+    minArea -1;
+    minTwist 0.02;
+    minDeterminant 0.001;
+    minFaceWeight 0.02;
+    minVolRatio 0.01;
+    minTriangleTwist -1;
+    nSmoothScale 4;
+    errorReduction 0.75;
+    relaxed { maxNonOrtho 75; }
+}
+
+debug 0;
+mergeTolerance 1e-6;
